@@ -90,6 +90,12 @@ POST /convert
 
 Upload an image using the `image` form field. The API returns recognized text, confidence, and corrected text.
 
+## Live Demo
+
+**https://handwritten-text-recognition-eslam14.vercel.app**
+
+The `live-vercel` branch adds `vercel-deploy/`, the same React frontend plus a serverless Python API (`/api/convert`) that runs the same trained model weights with NumPy instead of TensorFlow, so it fits a free hosting tier. Deploy it by setting the Vercel project's root directory to `vercel-deploy`. The model works best on a single, tightly cropped line of handwritten text. The first request after idle may take a few seconds.
+
 ## Author
 
 **Eslam Ayman**  

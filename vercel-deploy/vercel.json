@@ -1,0 +1,15 @@
+{
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "api/model/**",
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.py"
+    }
+  ],
+  "buildCommand": "CI=false npm run build"
+}
