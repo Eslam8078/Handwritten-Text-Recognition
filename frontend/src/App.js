@@ -6,6 +6,10 @@ import Copy from './components/Copy';
 import axios from 'axios'; 
 import './App.css';
 
+// The API address is configurable so the built site can point at a deployed
+// backend: set REACT_APP_API_URL when building.
+const API_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:5000';
+
 function App() {
   const [image, setImage] = useState(null);
   const [text, setText] = useState(null);
@@ -58,7 +62,7 @@ function App() {
       const formData = new FormData();
       formData.append('image', image); 
       console.log(image);
-      const response = await axios.post('http://127.0.0.1:5000/convert', formData, {
+      const response = await axios.post(`${API_URL}/convert`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
           'Access-Control-Allow-Origin': '*'
