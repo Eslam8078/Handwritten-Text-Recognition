@@ -60,7 +60,8 @@ def infer_image(img):
 
 
 
-    return recognized, probability_str, split_text[0]
+    # `recognized` is a list of lines; the API contract is a single string.
+    return text, probability_str, split_text[0]
 
 
 

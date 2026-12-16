@@ -1,9 +1,19 @@
+import os
+
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from htr_module import preprocess_image, infer_image
 
 app = Flask(__name__)
-CORS(app, origins=['http://localhost:3000'])  # Allow requests from localhost:3000 only
+
+# Origins are configurable so the deployed frontend can call this API:
+# set ALLOWED_ORIGINS="https://your-frontend.vercel.app" (comma separated).
+_allowed_origins = [
+    origin.strip()
+    for origin in os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+    if origin.strip()
+]
+CORS(app, origins=_allowed_origins)
 
 @app.route('/convert', methods=['POST'])
 def convert_image_to_text():
